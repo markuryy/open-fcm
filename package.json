@@ -13,7 +13,20 @@
     "clean": "rm -rf dist",
     "test": "tsc && npx tsx tests/test.ts"
   },
-  "license": "",
+  "license": "MIT",
+  "author": "markury",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markuryy/open-fcm"
+  },
+  "keywords": [
+    "fcm",
+    "brother",
+    "scanncut",
+    "scan-n-cut",
+    "cutting-machine",
+    "craft"
+  ],
   "devDependencies": {
     "@types/node": "^25.3.0",
     "typescript": "^5.9.3"
