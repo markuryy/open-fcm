@@ -16,3 +16,6 @@ export { SegmentBezier, readSegmentBezier, writeSegmentBezier } from "./segment-
 export { Outline, readOutline, writeOutline } from "./outline.js";
 export { PathShape, readPathShape, writePathShape } from "./path-shape.js";
 export { Path, readPath, writePath } from "./path.js";
+
+export { Piece, Transform, readPiece, writePiece } from "./piece.js";
+export { PieceTable, readPieceTable, writePieceTable } from "./piece-table.js";
