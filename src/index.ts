@@ -12,3 +12,7 @@ export { PieceRestrictions, PieceRestrictionsFlags, readPieceRestrictions, write
 export { PathTool, PathToolFlags, readPathTool, writePathTool } from "./path-tool.js";
 export { SegmentLine, readSegmentLine, writeSegmentLine } from "./segment-line.js";
 export { SegmentBezier, readSegmentBezier, writeSegmentBezier } from "./segment-bezier.js";
+
+export { Outline, readOutline, writeOutline } from "./outline.js";
+export { PathShape, readPathShape, writePathShape } from "./path-shape.js";
+export { Path, readPath, writePath } from "./path.js";
