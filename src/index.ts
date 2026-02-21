@@ -42,3 +42,15 @@ export {
 } from "./registration-marks.js";
 
 export { SvgConfig, SvgPathParser, SvgParseError, ParsedSubpath } from "./svg-path.js";
+
+export {
+  THUMBNAIL_SIZE,
+  THUMBNAIL_ROW_BYTES,
+  THUMBNAIL_PIXEL_BYTES,
+  THUMBNAIL_TOTAL_BYTES,
+  Bounds,
+  calculateBounds,
+  generateBlankThumbnail,
+  generateThumbnail,
+  generateThumbnailWithBounds,
+} from "./thumbnail.js";

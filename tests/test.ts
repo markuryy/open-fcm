@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
-import { readFcmFile, writeFcmFile, PageSizes, getFcmAlignmentMarks, SvgPathParser } from "../dist/index.js";
+import { readFcmFile, writeFcmFile, PageSizes, getFcmAlignmentMarks, SvgPathParser, generateBlankThumbnail, generateThumbnail, THUMBNAIL_TOTAL_BYTES } from "../dist/index.js";
 
 // Registration marks sanity test
 console.log("Testing registration marks...");
@@ -17,7 +17,25 @@ const shapes = parser.parse("M 0,0 L 100,0 L 100,100 L 0,100 Z");
 if (shapes.length !== 1) throw new Error(`Expected 1 shape, got ${shapes.length}`);
 if (shapes[0].outlines[0].type !== "Line") throw new Error(`Expected Line outline`);
 if (shapes[0].outlines[0].segments.length !== 4) throw new Error(`Expected 4 segments`);
-console.log("OK   SVG path parser\n");
+console.log("OK   SVG path parser");
+
+// Thumbnail generation sanity test
+console.log("Testing thumbnail generation...");
+const blankThumb = generateBlankThumbnail();
+if (blankThumb.length !== THUMBNAIL_TOTAL_BYTES) throw new Error(`Expected ${THUMBNAIL_TOTAL_BYTES} bytes, got ${blankThumb.length}`);
+if (blankThumb[0] !== 0x42 || blankThumb[1] !== 0x4d) throw new Error(`Expected BMP signature "BM"`);
+// Test generating thumbnail from parsed shapes
+const thumbShapes = parser.parse("M 0,0 L 100,0 L 100,100 L 0,100 Z");
+const pathsForThumb = thumbShapes.map(shape => ({ tool: 1, shape, rhinestone_diameter: null, rhinestones: [] }));
+const thumb = generateThumbnail(pathsForThumb);
+if (thumb.length !== THUMBNAIL_TOTAL_BYTES) throw new Error(`Expected ${THUMBNAIL_TOTAL_BYTES} bytes, got ${thumb.length}`);
+// Check that some pixels are black (not all 0xff after header)
+let hasBlack = false;
+for (let i = 62; i < thumb.length; i++) {
+  if (thumb[i] !== 0xff) { hasBlack = true; break; }
+}
+if (!hasBlack) throw new Error("Expected thumbnail to have black pixels from path rendering");
+console.log("OK   thumbnail generation\n");
 
 const sampleDir = join(process.cwd(), "tests/samples");
 
