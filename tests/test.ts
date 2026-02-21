@@ -1,6 +1,14 @@
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
-import { readFcmFile, writeFcmFile } from "../dist/index.js";
+import { readFcmFile, writeFcmFile, PageSizes, getFcmAlignmentMarks } from "../dist/index.js";
+
+// Registration marks sanity test
+console.log("Testing registration marks...");
+const marks = getFcmAlignmentMarks(PageSizes.LETTER);
+if (marks.length !== 4) throw new Error(`Expected 4 marks, got ${marks.length}`);
+if (marks[0].x !== 1200) throw new Error(`Expected x=1200, got ${marks[0].x}`);
+if (marks[0].y !== 1398) throw new Error(`Expected y=1398, got ${marks[0].y}`);
+console.log("OK   registration marks\n");
 
 const sampleDir = join(process.cwd(), "tests/samples");
 

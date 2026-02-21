@@ -25,3 +25,18 @@ export { CutData, readCutData, writeCutData } from "./cut-data.js";
 export { FileHeader, readFileHeader, writeFileHeader } from "./file-header.js";
 
 export { FcmFile, readFcmFile, writeFcmFile } from "./fcm-file.js";
+
+export {
+  dimensions,
+  PageSize,
+  PageSizes,
+  pageToFcmUnits,
+  MarkPosition,
+  markToFcmPoint,
+  markToSvgCoords,
+  calculateMarkPositions,
+  getFcmAlignmentMarks,
+  generateMarkSvg,
+  generateRegistrationMarksSvg,
+  generateSingleMarkSvg,
+} from "./registration-marks.js";
