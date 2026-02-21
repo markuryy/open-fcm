@@ -76,8 +76,13 @@ export class BufferReader {
     return String.fromCharCode(...codeUnits);
   }
 
-  readTag(length: number): string {
+  readUtf8(length: number): string {
     const bytes = this.readBytes(length);
+    return new TextDecoder().decode(bytes);
+  }
+
+  peekUtf8(length: number): string {
+    const bytes = new Uint8Array(this.view.buffer, this.view.byteOffset + this.offset, length);
     return new TextDecoder().decode(bytes);
   }
 

@@ -50,6 +50,12 @@ export class BufferWriter {
     this.writeU32(value ? 1 : 0);
   }
 
+  writeUtf8(str: string): void {
+    const encoded = new TextEncoder().encode(str);
+    this.chunks.push(encoded);
+    this.length += encoded.length;
+  }
+
   writeUtf8Fixed(str: string, length: number): void {
     const encoded = new TextEncoder().encode(str);
     const buf = new Uint8Array(length);
