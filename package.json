@@ -10,10 +10,12 @@
   ],
   "scripts": {
     "build": "tsc",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "tsc && npx tsx tests/test.ts"
   },
   "license": "",
   "devDependencies": {
+    "@types/node": "^25.3.0",
     "typescript": "^5.9.3"
   }
 }

@@ -23,3 +23,5 @@ export { PieceTable, readPieceTable, writePieceTable } from "./piece-table.js";
 export { AlignmentData, readAlignmentData, writeAlignmentData } from "./alignment-data.js";
 export { CutData, readCutData, writeCutData } from "./cut-data.js";
 export { FileHeader, readFileHeader, writeFileHeader } from "./file-header.js";
+
+export { FcmFile, readFcmFile, writeFcmFile } from "./fcm-file.js";
