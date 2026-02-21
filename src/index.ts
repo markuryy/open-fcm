@@ -7,3 +7,8 @@ export { FileVariant, readFileVariant, writeFileVariant } from "./file-variant.j
 export { FileType, readFileType, writeFileType } from "./file-type.js";
 export { OutlineTag, readOutlineTag, writeOutlineTag } from "./outline-tag.js";
 export { Generator, readGenerator, writeGenerator } from "./generator.js";
+
+export { PieceRestrictions, PieceRestrictionsFlags, readPieceRestrictions, writePieceRestrictions } from "./piece-restrictions.js";
+export { PathTool, PathToolFlags, readPathTool, writePathTool } from "./path-tool.js";
+export { SegmentLine, readSegmentLine, writeSegmentLine } from "./segment-line.js";
+export { SegmentBezier, readSegmentBezier, writeSegmentBezier } from "./segment-bezier.js";
