@@ -19,3 +19,7 @@ export { Path, readPath, writePath } from "./path.js";
 
 export { Piece, Transform, readPiece, writePiece } from "./piece.js";
 export { PieceTable, readPieceTable, writePieceTable } from "./piece-table.js";
+
+export { AlignmentData, readAlignmentData, writeAlignmentData } from "./alignment-data.js";
+export { CutData, readCutData, writeCutData } from "./cut-data.js";
+export { FileHeader, readFileHeader, writeFileHeader } from "./file-header.js";
