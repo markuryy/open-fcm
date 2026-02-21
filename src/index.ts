@@ -40,3 +40,5 @@ export {
   generateRegistrationMarksSvg,
   generateSingleMarkSvg,
 } from "./registration-marks.js";
+
+export { SvgConfig, SvgPathParser, SvgParseError, ParsedSubpath } from "./svg-path.js";

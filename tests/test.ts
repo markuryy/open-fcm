@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
-import { readFcmFile, writeFcmFile, PageSizes, getFcmAlignmentMarks } from "../dist/index.js";
+import { readFcmFile, writeFcmFile, PageSizes, getFcmAlignmentMarks, SvgPathParser } from "../dist/index.js";
 
 // Registration marks sanity test
 console.log("Testing registration marks...");
@@ -8,7 +8,16 @@ const marks = getFcmAlignmentMarks(PageSizes.LETTER);
 if (marks.length !== 4) throw new Error(`Expected 4 marks, got ${marks.length}`);
 if (marks[0].x !== 1200) throw new Error(`Expected x=1200, got ${marks[0].x}`);
 if (marks[0].y !== 1398) throw new Error(`Expected y=1398, got ${marks[0].y}`);
-console.log("OK   registration marks\n");
+console.log("OK   registration marks");
+
+// SVG path parser sanity test
+console.log("Testing SVG path parser...");
+const parser = new SvgPathParser({ dpi: 96 });
+const shapes = parser.parse("M 0,0 L 100,0 L 100,100 L 0,100 Z");
+if (shapes.length !== 1) throw new Error(`Expected 1 shape, got ${shapes.length}`);
+if (shapes[0].outlines[0].type !== "Line") throw new Error(`Expected Line outline`);
+if (shapes[0].outlines[0].segments.length !== 4) throw new Error(`Expected 4 segments`);
+console.log("OK   SVG path parser\n");
 
 const sampleDir = join(process.cwd(), "tests/samples");
 
