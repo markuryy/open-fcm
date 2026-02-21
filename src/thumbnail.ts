@@ -2,7 +2,7 @@
  * Thumbnail Generation for FCM Files
  *
  * Brother ScanNCut FCM files contain an embedded thumbnail displayed
- * in the machine's UI. Invalid thumbnails can cause boot loops when
+ * in the machine's UI. Invalid thumbnails can cause reboots when
  * the FCM file is on external media.
  *
  * Thumbnail format:
