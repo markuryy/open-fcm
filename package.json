@@ -1,0 +1,19 @@
+{
+  "name": "open-fcm",
+  "version": "0.1.0",
+  "description": "Parser and encoder for Brother ScanNCut FCM/VCM files",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "license": "",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
